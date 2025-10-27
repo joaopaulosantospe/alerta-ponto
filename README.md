@@ -4,6 +4,7 @@ Mantenha seu ritmo de trabalho impecável com o Alerta de Ponto, um app móvel i
 
 ## ✨ Funcionalidades
 
+- 🏠 **Splash Screen Animada**: Tela de abertura elegante com animações suaves
 - 🔔 **Lembretes Inteligentes**: Receba notificações automáticas nos horários de entrada, saída e intervalos
 - 🎯 **Controle de Jornada**: Acompanhe seus horários de trabalho de forma eficiente
 - 🔊 **Síntese de Voz**: Integração com Text-to-Speech para lembretes por voz

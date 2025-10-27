@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:jornada/theme.dart';
-import 'package:jornada/screens/home_navigation.dart';
+import 'package:jornada/screens/splash_screen.dart';
 import 'package:jornada/services/visual_notification_service.dart';
 
 void main() {
@@ -19,7 +19,7 @@ class MyApp extends StatelessWidget {
       theme: lightTheme,
       darkTheme: darkTheme,
       themeMode: ThemeMode.system,
-      home: const HomeNavigation(),
+      home: const SplashScreen(),
       navigatorKey: VisualNotificationService.instance.navigatorKey,
     );
   }
