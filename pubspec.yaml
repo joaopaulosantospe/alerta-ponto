@@ -1,0 +1,32 @@
+name: jornada
+description: "Mantenha seu ritmo de trabalho impecável com o Alerta de Ponto, um app móvel inteligente que gerencia seus horários e envia lembretes pontuais para você nunca mais esquecer de registrar seu expediente."
+publish_to: "none"
+version: 1.0.0
+
+environment:
+  sdk: ^3.6.0
+
+dependencies:
+  flutter_tts: ^4.0.0
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  google_fonts: ^6.1.0
+  shared_preferences: ^2.0.0
+  flutter_local_notifications: ^19.0.0
+  timezone: 0.10.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+  flutter_launcher_icons: ^0.13.1
+
+flutter:
+  uses-material-design: true
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/icons/default_icon.png"
+  remove_alpha_ios: true

@@ -1,0 +1,11 @@
+# Configurações para assinatura do APK de produção
+# Para gerar um keystore, execute:
+# keytool -genkey -v -keystore key.jks -keyalg RSA -keysize 2048 -validity 10000 -alias key
+#
+# Para copiar este arquivo para key.properties, execute:
+# cp key.properties.example key.properties
+
+storeFile=key.jks
+keyAlias=key
+keyPassword=SUA_SENHA_AQUI
+storePassword=SUA_SENHA_AQUI
