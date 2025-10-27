@@ -43,3 +43,9 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Large files that shouldn't be in the repository
+*.zip
+*.tar.gz
+*.rar
+android-sdk.zip
