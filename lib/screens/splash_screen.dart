@@ -22,7 +22,7 @@ class _SplashScreenState extends State<SplashScreen>
 
     // Configurar animações
     _animationController = AnimationController(
-      duration: const Duration(milliseconds: 2000),
+      duration: const Duration(milliseconds: 1000), // 1 segundo para animação
       vsync: this,
     );
 
@@ -31,32 +31,33 @@ class _SplashScreenState extends State<SplashScreen>
       end: 1.0,
     ).animate(CurvedAnimation(
       parent: _animationController,
-      curve: Curves.easeInOut,
+      curve: Curves.easeOut,
     ));
 
     _scaleAnimation = Tween<double>(
-      begin: 0.3,
+      begin: 0.85,
       end: 1.0,
     ).animate(CurvedAnimation(
       parent: _animationController,
-      curve: Curves.elasticOut,
+      curve: Curves.easeOut,
     ));
 
-    // Iniciar animação
+    // Iniciar animação e carregamento em paralelo
     _animationController.forward();
-
-    // Navegar para a próxima tela após 3 segundos
-    _navigateToNextScreen();
+    _checkUserAndNavigate();
   }
 
-  Future<void> _navigateToNextScreen() async {
-    await Future.delayed(const Duration(seconds: 3));
-
-    if (!mounted) return;
-
+  Future<void> _checkUserAndNavigate() async {
+    // Verificar usuário em paralelo com a animação
     final scheduleService = ScheduleService();
     final userProfile = await scheduleService.getUserProfile();
 
+    // Aguardar 2 segundos para uma experiência confortável
+    await Future.delayed(const Duration(seconds: 2));
+
+    if (!mounted) return;
+
+    // Navegar baseado no resultado
     Navigator.of(context).pushReplacement(
       MaterialPageRoute(
         builder: (context) => userProfile != null
@@ -85,8 +86,8 @@ class _SplashScreenState extends State<SplashScreen>
             end: Alignment.bottomCenter,
             colors: [
               theme.colorScheme.primary,
-              theme.colorScheme.primary.withValues(alpha: 0.8),
-              theme.colorScheme.secondary.withValues(alpha: 0.6),
+              theme.colorScheme.primary.withValues(alpha: 0.95),
+              theme.colorScheme.secondary.withValues(alpha: 0.8),
             ],
           ),
         ),
@@ -103,30 +104,22 @@ class _SplashScreenState extends State<SplashScreen>
                     children: [
                       // Logo/Ícone do App
                       Container(
-                        padding: const EdgeInsets.all(40),
+                        padding: const EdgeInsets.all(32),
                         decoration: BoxDecoration(
-                          color: Colors.white.withValues(alpha: 0.2),
+                          color: Colors.white.withValues(alpha: 0.15),
                           shape: BoxShape.circle,
                           border: Border.all(
-                            color: Colors.white.withValues(alpha: 0.3),
-                            width: 3,
+                            color: Colors.white.withValues(alpha: 0.2),
+                            width: 2,
                           ),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.black.withValues(alpha: 0.1),
-                              spreadRadius: 2,
-                              blurRadius: 10,
-                              offset: const Offset(0, 4),
-                            ),
-                          ],
                         ),
                         child: Icon(
                           Icons.alarm,
-                          size: 100,
+                          size: 80,
                           color: Colors.white,
                         ),
                       ),
-                      const SizedBox(height: 32),
+                      const SizedBox(height: 24),
 
                       // Nome do App
                       Text(
@@ -134,14 +127,7 @@ class _SplashScreenState extends State<SplashScreen>
                         style: theme.textTheme.headlineLarge?.copyWith(
                           color: Colors.white,
                           fontWeight: FontWeight.bold,
-                          fontSize: 32,
-                          shadows: [
-                            Shadow(
-                              color: Colors.black.withValues(alpha: 0.3),
-                              offset: const Offset(2, 2),
-                              blurRadius: 4,
-                            ),
-                          ],
+                          fontSize: 28,
                         ),
                       ),
                       const SizedBox(height: 8),
@@ -150,20 +136,19 @@ class _SplashScreenState extends State<SplashScreen>
                       Text(
                         'Seu controle de jornada inteligente',
                         style: theme.textTheme.bodyLarge?.copyWith(
-                          color: Colors.white.withValues(alpha: 0.9),
-                          fontSize: 16,
-                          fontWeight: FontWeight.w300,
+                          color: Colors.white.withValues(alpha: 0.8),
+                          fontSize: 15,
                         ),
                       ),
-                      const SizedBox(height: 48),
+                      const SizedBox(height: 24),
 
-                      // Indicador de carregamento animado
+                      // Indicador de carregamento elegante
                       Container(
-                        width: 60,
-                        height: 4,
+                        width: 48,
+                        height: 3,
                         decoration: BoxDecoration(
-                          color: Colors.white.withValues(alpha: 0.3),
-                          borderRadius: BorderRadius.circular(2),
+                          color: Colors.white.withValues(alpha: 0.2),
+                          borderRadius: BorderRadius.circular(1.5),
                         ),
                         child: FractionallySizedBox(
                           alignment: Alignment.centerLeft,
@@ -171,7 +156,7 @@ class _SplashScreenState extends State<SplashScreen>
                           child: Container(
                             decoration: BoxDecoration(
                               color: Colors.white.withValues(alpha: 0.9),
-                              borderRadius: BorderRadius.circular(2),
+                              borderRadius: BorderRadius.circular(1.5),
                             ),
                           ),
                         ),
