@@ -29,7 +29,7 @@ Mantenha seu ritmo de trabalho impecável com o Alerta de Ponto, um app móvel i
 
 1. Clone o repositório:
 ```bash
-git clone https://github.com/seu-usuario/alerta-ponto.git
+git clone https://github.com/SEU_USUARIO_GITHUB/alerta-ponto.git
 cd alerta-ponto
 ```
 
