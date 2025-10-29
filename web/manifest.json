@@ -1,6 +1,6 @@
 {
-    "name": "dreamflow_counter",
-    "short_name": "dreamflow_counter",
+    "name": "Alerta Ponto",
+    "short_name": "Alerta Ponto",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

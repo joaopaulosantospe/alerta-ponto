@@ -145,36 +145,6 @@ class _StatusScreenState extends State<StatusScreen> {
                     ? (theme.brightness == Brightness.light ? const Color(0xFF81C784) : const Color(0xFFA5D6A7))
                     : theme.colorScheme.error,
               ),
-              const SizedBox(height: 8),
-              if (_alertsActive)
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                  decoration: BoxDecoration(
-                    color: theme.colorScheme.primary.withValues(alpha: 0.1),
-                    borderRadius: BorderRadius.circular(12),
-                    border: Border.all(
-                      color: theme.colorScheme.primary.withValues(alpha: 0.3),
-                      width: 1,
-                    ),
-                  ),
-                  child: Row(
-                    children: [
-                      Icon(
-                        Icons.info_outline,
-                        size: 16,
-                        color: theme.colorScheme.primary,
-                      ),
-                      const SizedBox(width: 8),
-                      Text(
-                        'Ativos desde: $_lastActivated',
-                        style: theme.textTheme.bodySmall?.copyWith(
-                          color: theme.colorScheme.primary,
-                          fontWeight: FontWeight.w500,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
               const SizedBox(height: 16),
               CustomButton(
                 label: _alertsActive ? 'Desativar Alertas' : 'Ativar Alertas',

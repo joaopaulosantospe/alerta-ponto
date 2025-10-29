@@ -65,7 +65,7 @@ class TimePickerField extends StatelessWidget {
                       const SizedBox(height: 4),
                       Text(value, style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600)),
                       const SizedBox(height: 2),
-                      Text('Formato 24h (conversão automática)', style: theme.textTheme.bodySmall?.copyWith(
+                      Text('Formato 24h', style: theme.textTheme.bodySmall?.copyWith(
                         color: theme.colorScheme.onSurface.withValues(alpha: 0.4),
                         fontSize: 10,
                       )),
@@ -77,30 +77,7 @@ class TimePickerField extends StatelessWidget {
             ),
           ),
         ),
-        const SizedBox(height: 4),
-        Padding(
-          padding: const EdgeInsets.only(left: 16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                'Conversão automática AM/PM → 24h',
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: theme.colorScheme.onSurface.withValues(alpha: 0.5),
-                  fontSize: 11,
-                ),
-              ),
-              const SizedBox(height: 2),
-              Text(
-                'Ex: 1 PM → 13:00 | 2 PM → 14:00 | 12 AM → 00:00 | 12 PM → 12:00',
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: theme.colorScheme.onSurface.withValues(alpha: 0.4),
-                  fontSize: 10,
-                ),
-              ),
-            ],
-          ),
-        ),
+
       ],
     );
   }

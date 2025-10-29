@@ -41,7 +41,7 @@ class _ScheduleConfigScreenState extends State<ScheduleConfigScreen> {
     }
   }
 
-  Future<void> _saveSchedule() async {
+  Future<void> _saveAndActivateAlerts() async {
     if (_selectedDays.isEmpty) {
       _showSnackBar('Selecione pelo menos um dia da semana');
       return;
@@ -60,22 +60,10 @@ class _ScheduleConfigScreenState extends State<ScheduleConfigScreen> {
 
     await _service.saveWorkSchedule(scheduleDays);
     setState(() => _hasExistingSchedule = true);
-    _showSnackBar('Horários salvos com sucesso!');
-  }
-
-  Future<void> _activateAlerts() async {
-    debugPrint('[ScheduleConfigScreen] _activateAlerts called');
-    final schedule = await _service.getWorkSchedule();
-    debugPrint('[ScheduleConfigScreen] Schedule found: ${schedule != null}');
-    if (schedule == null) {
-      debugPrint('[ScheduleConfigScreen] No schedule found, showing error');
-      _showSnackBar('Salve os horários primeiro');
-      return;
-    }
 
     debugPrint('[ScheduleConfigScreen] Activating alerts...');
     await _service.activateAlerts();
-    _showSnackBar('Alertas ativados! Você receberá notificações nos horários configurados.');
+    _showSnackBar('Horários salvos e alertas ativados! Você receberá notificações nos horários configurados.');
   }
 
   Future<void> _deleteSchedule() async {
@@ -112,68 +100,67 @@ class _ScheduleConfigScreenState extends State<ScheduleConfigScreen> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    
+
+    final List<Widget> columnChildren = [
+      const SizedBox(height: 20),
+      Text('Configuração de\nHorários', style: theme.textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.bold)),
+      const SizedBox(height: 12),
+      Text('Selecione os dias e defina seus horários de trabalho', style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurface.withValues(alpha: 0.6))),
+      const SizedBox(height: 32),
+      Text('Dias da Semana', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600)),
+      const SizedBox(height: 16),
+      DaySelector(
+        selectedDays: _selectedDays,
+        onDayToggle: (day) => setState(() {
+          if (_selectedDays.contains(day)) {
+            _selectedDays.remove(day);
+          } else {
+            _selectedDays.add(day);
+          }
+        }),
+      ),
+      const SizedBox(height: 32),
+      Text('Horários', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600)),
+      const SizedBox(height: 16),
+      TimePickerField(
+        label: 'Horário de Entrada',
+        value: _entryTime,
+        icon: Icons.wb_sunny_outlined,
+        onTimeSelected: (time) => setState(() => _entryTime = time),
+      ),
+      const SizedBox(height: 12),
+      TimePickerField(
+        label: 'Horário de Saída',
+        value: _exitTime,
+        icon: Icons.nightlight_outlined,
+        onTimeSelected: (time) => setState(() => _exitTime = time),
+      ),
+      const SizedBox(height: 32),
+      CustomButton(label: 'Salvar e Ativar Alerta', icon: Icons.save, onPressed: _saveAndActivateAlerts),
+    ];
+
+    if (_hasExistingSchedule) {
+      columnChildren.add(const SizedBox(height: 24));
+      columnChildren.add(CustomButton(
+        label: 'Excluir Configuração',
+        icon: Icons.delete_outline,
+        onPressed: _deleteSchedule,
+        backgroundColor: theme.colorScheme.error,
+        isOutlined: true,
+      ));
+    }
+
     return Scaffold(
       backgroundColor: theme.colorScheme.surface,
       body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const SizedBox(height: 20),
-              Text('Configuração de\nHorários', style: theme.textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.bold)),
-              const SizedBox(height: 12),
-              Text('Selecione os dias e defina seus horários de trabalho', style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurface.withValues(alpha: 0.6))),
-              const SizedBox(height: 32),
-              Text('Dias da Semana', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600)),
-              const SizedBox(height: 16),
-              DaySelector(
-                selectedDays: _selectedDays,
-                onDayToggle: (day) => setState(() {
-                  if (_selectedDays.contains(day)) {
-                    _selectedDays.remove(day);
-                  } else {
-                    _selectedDays.add(day);
-                  }
-                }),
-              ),
-              const SizedBox(height: 32),
-              Text('Horários', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600)),
-              const SizedBox(height: 16),
-              TimePickerField(
-                label: 'Horário de Entrada',
-                value: _entryTime,
-                icon: Icons.wb_sunny_outlined,
-                onTimeSelected: (time) => setState(() => _entryTime = time),
-              ),
-              const SizedBox(height: 12),
-              TimePickerField(
-                label: 'Horário de Saída',
-                value: _exitTime,
-                icon: Icons.nightlight_outlined,
-                onTimeSelected: (time) => setState(() => _exitTime = time),
-              ),
-              const SizedBox(height: 32),
-              CustomButton(label: 'Salvar Horários', icon: Icons.save, onPressed: _saveSchedule),
-              const SizedBox(height: 12),
-              CustomButton(
-                label: 'Ativar Alertas',
-                icon: Icons.notifications_active,
-                onPressed: _activateAlerts,
-                backgroundColor: theme.brightness == Brightness.light ? const Color(0xFF81C784) : const Color(0xFFA5D6A7),
-              ),
-              if (_hasExistingSchedule) ...[
-                const SizedBox(height: 24),
-                CustomButton(
-                  label: 'Excluir Configuração',
-                  icon: Icons.delete_outline,
-                  onPressed: _deleteSchedule,
-                  backgroundColor: theme.colorScheme.error,
-                  isOutlined: true,
-                ),
-              ],
-            ],
+        child: Scrollbar(
+          thumbVisibility: false,
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: columnChildren,
+            ),
           ),
         ),
       ),
