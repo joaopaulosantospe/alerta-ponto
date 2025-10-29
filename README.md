@@ -1,82 +1,166 @@
-# Alerta de Ponto
+# ⏰ Alerta de Ponto
 
-Mantenha seu ritmo de trabalho impecável com o Alerta de Ponto, um app móvel inteligente que gerencia seus horários e envia lembretes pontuais para você nunca mais esquecer de registrar seu expediente.
+[![Flutter](https://img.shields.io/badge/Flutter-02569B?style=for-the-badge&logo=flutter&logoColor=white)](https://flutter.dev/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
+[![Status](https://img.shields.io/badge/status-em%20desenvolvimento-yellow?style=for-the-badge)](https://github.com/joaopaulosantospe/alerta-ponto)
 
-## Visão Geral
-App mobile para gerenciar lembretes de ponto com notificações automáticas, armazenamento local e interface moderna.
+Um aplicativo Flutter inteligente para gerenciamento de horários de trabalho, projetado para ajudar profissionais a manterem a pontualidade. Com alertas sonoros e de voz personalizados, o Alerta de Ponto garante que você nunca esqueça de registrar seus horários de entrada e saída, funcionando perfeitamente mesmo offline.
 
-## Funcionalidades MVP
-1. Cadastro e gerenciamento de nome do usuário
-2. Configuração de horários de entrada/saída por dia da semana
-3. Notificações automáticas persistentes (mesmo offline/fechado)
-4. Tela de status mostrando configurações e alertas ativos
-5. Armazenamento local persistente
+## 📱 Screenshots
 
-## Estrutura de Arquivos
+<p align="center">
+  <img src="assets/screenshots/welcome_screen.png" alt="Tela de Boas-vindas" width="200" style="margin: 10px;">
+  <img src="assets/screenshots/schedule_config.png" alt="Configuração de Horários" width="200" style="margin: 10px;">
+  <img src="assets/screenshots/status_screen.png" alt="Status do Sistema" width="200" style="margin: 10px;">
+</p>
 
-### Models (lib/models/)
-- **user_profile.dart**: Nome do usuário
-- **work_schedule.dart**: Horários de entrada/saída por dia da semana
-- **alert_config.dart**: Configuração de alertas (ativo/inativo)
+> *Capturas de tela do aplicativo mostrando a interface intuitiva e moderna*
 
-### Services (lib/services/)
-- **storage_service.dart**: Gerencia SharedPreferences para persistência local
-- **notification_service.dart**: Gerencia notificações locais com flutter_local_notifications
-- **schedule_service.dart**: Orquestra horários e agendamento de notificações
+## ✨ Funcionalidades
 
-### Screens (lib/screens/)
-- **welcome_screen.dart**: Tela inicial com cadastro de nome
-- **schedule_config_screen.dart**: Configuração de dias e horários
-- **status_screen.dart**: Visualização de status e controle de alertas
-- **home_navigation.dart**: Navegação principal com bottom navigation
+- **👤 Cadastro de Perfil**: Registre seu nome e personalize sua experiência
+- **⏰ Configuração de Horários**: Defina horários de entrada e saída para cada dia da semana
+- **🔔 Alertas Inteligentes**: Notificações sonoras e de voz personalizadas
+- **📱 Funcionamento Offline**: Totalmente funcional sem conexão com internet
+- **✏️ Gerenciamento Flexível**: Edite ou exclua horários conforme necessário
+- **🎨 Interface Moderna**: Design limpo e intuitivo seguindo as melhores práticas do Material Design
 
-### Widgets (lib/widgets/)
-- **day_selector.dart**: Seletor de dias da semana
-- **time_picker_field.dart**: Campo customizado para seleção de horário
-- **custom_button.dart**: Botão com design moderno
-- **info_card.dart**: Card para exibir informações
+## 🏗️ Arquitetura do Projeto
 
-## Instalação e Configuração
+```
+lib/
+├── main.dart                 # Ponto de entrada da aplicação
+├── theme.dart                # Configurações de tema e estilo
+├── models/                   # Modelos de dados
+│   ├── alert_config.dart
+│   ├── user_profile.dart
+│   └── work_schedule.dart
+├── screens/                  # Telas da aplicação
+│   ├── home_navigation.dart
+│   ├── schedule_config_screen.dart
+│   ├── splash_screen.dart
+│   ├── status_screen.dart
+│   └── welcome_screen.dart
+├── services/                 # Serviços e lógica de negócio
+│   ├── notification_service.dart
+│   ├── schedule_service.dart
+│   ├── storage_service.dart
+│   ├── visual_notification_service.dart
+│   ├── web_notifications.dart
+│   └── web_notifications_stub.dart
+└── widgets/                  # Componentes reutilizáveis
+    ├── custom_button.dart
+    ├── day_selector.dart
+    ├── info_card.dart
+    ├── notification_overlay.dart
+    └── time_picker_field.dart
+```
+
+## 🚀 Instalação e Execução
 
 ### Pré-requisitos
-- Flutter SDK (^3.6.0)
-- Android Studio ou Xcode (para desenvolvimento mobile)
 
-### Dependências
-As dependências estão listadas no `pubspec.yaml`:
-- flutter_tts: ^4.0.0
-- google_fonts: ^6.1.0
-- shared_preferences: ^2.0.0
-- flutter_local_notifications: ^19.0.0
-- timezone: 0.10.1
+- Flutter SDK >= 3.0.0
+- Dart >= 3.0.0
+- Android Studio ou Visual Studio Code com Flutter extension
 
-### Como executar
-1. Clone o repositório
-2. Execute `flutter pub get` para instalar dependências
-3. Execute `flutter run` para iniciar o app
+### Passos para Execução
 
-## Fluxo de Implementação
-1. Adicionar dependências (shared_preferences, flutter_local_notifications)
-2. Criar models com toJson/fromJson
-3. Implementar storage_service para persistência
-4. Implementar notification_service com notificações persistentes
-5. Implementar schedule_service para orquestrar lógica
-6. Criar widgets reutilizáveis
-7. Implementar telas (welcome, config, status)
-8. Configurar navegação principal
-9. Atualizar theme com cores suaves e modernas
-10. Adicionar permissões Android/iOS para notificações
-11. Compilar e testar
+1. **Clone o repositório**
+   ```bash
+   git clone https://github.com/joaopaulosantospe/alerta-ponto.git
+   cd alerta-ponto
+   ```
 
-## Considerações Técnicas
-- Notificações devem repetir até confirmação
-- Dados persistem em SharedPreferences
-- Notificações funcionam mesmo com app fechado
-- Interface moderna, não-Material Design, com cores suaves
-- Fonte sofisticada (já usando Inter via Google Fonts)
+2. **Instale as dependências**
+   ```bash
+   flutter pub get
+   ```
 
-## Recursos Adicionais
-Para mais informações sobre desenvolvimento Flutter:
-- [Documentação Oficial Flutter](https://docs.flutter.dev/)
-- [Lab: Escreva seu primeiro app Flutter](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Exemplos úteis Flutter](https://docs.flutter.dev/cookbook)
+3. **Execute o aplicativo**
+   ```bash
+   # Para Android
+   flutter run
+
+   # Para iOS (apenas macOS)
+   flutter run --device-id=<device_id>
+
+   # Para Web
+   flutter run -d web-server --web-port=8080
+   ```
+
+## 🧪 Testes
+
+Execute os testes incluídos no projeto:
+
+```bash
+flutter test
+```
+
+## 📦 Build e Distribuição
+
+### Android APK
+```bash
+flutter build apk --release
+```
+
+### iOS (apenas macOS)
+```bash
+flutter build ios --release
+```
+
+### Web
+```bash
+flutter build web --release
+```
+
+## 🛠️ Tecnologias Utilizadas
+
+- **Framework**: Flutter
+- **Linguagem**: Dart
+- **Persistência**: Shared Preferences
+- **Notificações**: Flutter Local Notifications
+- **Ícones**: Flutter Launcher Icons
+- **Fonte**: Google Fonts
+
+## 🧠 Roadmap
+
+- [ ] Suporte a múltiplos alertas diários
+- [ ] Sincronização com calendário do dispositivo
+- [ ] Backup e restauração em nuvem
+- [ ] Modo escuro/claro
+- [ ] Widgets para tela inicial
+- [ ] Relatórios de pontualidade
+- [ ] Integração com sistemas de ponto externos
+
+## 🤝 Contribuição
+
+Contribuições são bem-vindas! Siga estes passos:
+
+1. Fork o projeto
+2. Crie uma branch para sua feature (`git checkout -b feature/AmazingFeature`)
+3. Commit suas mudanças (`git commit -m 'Add some AmazingFeature'`)
+4. Push para a branch (`git push origin feature/AmazingFeature`)
+5. Abra um Pull Request
+
+## 📝 Licença
+
+Este projeto está licenciado sob a Licença MIT - veja o arquivo [LICENSE](LICENSE) para detalhes.
+
+## 👨‍💻 Desenvolvedor
+
+**João Paulo Santos**
+- 📍 Supervisor de Leitura — Ceneged
+- 💼 [GitHub](https://github.com/joaopaulosantospe)
+- 📧 [LinkedIn](https://linkedin.com/in/joaopaulosantospe)
+
+---
+
+*"Pontualidade é a chave do sucesso profissional. Com o Alerta de Ponto, transforme a disciplina em um hábito automático."*
+
+## 📚 Recursos Adicionais
+
+- [Documentação Oficial do Flutter](https://docs.flutter.dev/)
+- [Flutter Cookbook](https://docs.flutter.dev/cookbook)
+- [Material Design Guidelines](https://material.io/design)
+- [Dart Language Tour](https://dart.dev/guides/language/language-tour)
